@@ -37,7 +37,6 @@ import {
   FoodMenuPage,
   LanguageSelectionPage,
   OrderConfirmationPage,
-  TableSelectionPage,
   WelcomePage,
 } from '../pages/customer'
 import {
@@ -72,7 +71,7 @@ export function AppRoutes() {
           <Route index element={<WelcomePage />} />
           <Route path="welcome" element={<WelcomePage />} />
           <Route path="language" element={<LanguageSelectionPage />} />
-          <Route path="tables" element={<TableSelectionPage />} />
+          <Route path="tables" element={<Navigate to={ROUTES.CUSTOMER.MENU} replace />} />
           <Route path="menu" element={<FoodMenuPage />} />
           <Route path="cart" element={<CartPage />} />
           <Route path="checkout" element={<CheckoutPage />} />
@@ -150,3 +149,5 @@ export function AppRoutes() {
     </>
   )
 }
+
+

@@ -85,7 +85,7 @@ function CustomerMobileFrame() {
           aria-label="Customer panel navigation"
           className="sticky bottom-0 z-30 border-t border-brand-border bg-white/95 px-2 py-1.5 backdrop-blur-xs print:hidden"
         >
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-4 gap-1">
             {CUSTOMER_BOTTOM_NAV_ITEMS.map((item) => {
               const Icon = item.icon
               const isCart = item.id === 'cust-cart'
@@ -128,3 +128,4 @@ export function CustomerLayout() {
     </CustomerProvider>
   )
 }
+

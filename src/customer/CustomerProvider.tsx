@@ -124,7 +124,7 @@ export function CustomerProvider({ children }: { children: ReactNode }) {
 
   const hasManualOverride = manualTable !== null && manualTable.forUrl === urlTable
   const tableDetectedFromUrl = !hasManualOverride && Boolean(urlTable)
-  const selectedTableNumber = hasManualOverride ? manualTable.value : urlTable
+  const selectedTableNumber = (hasManualOverride ? manualTable.value : urlTable) ?? 'Table 01'
 
   const handleManualTableSelect = useCallback(
     (tableNumber: string | null) => {
@@ -273,3 +273,4 @@ export function CustomerProvider({ children }: { children: ReactNode }) {
     <CustomerSessionContext.Provider value={value}>{children}</CustomerSessionContext.Provider>
   )
 }
+

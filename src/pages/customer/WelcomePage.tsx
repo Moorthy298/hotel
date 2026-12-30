@@ -1,11 +1,9 @@
-﻿import { useMemo, useState } from 'react'
+﻿import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   AlertCircle,
-  Armchair,
   ArrowRight,
   Check,
-  CheckCircle2,
   Globe,
   Sparkles,
   UtensilsCrossed,
@@ -23,34 +21,13 @@ export function WelcomePage() {
   const {
     selectedLanguageCode,
     setSelectedLanguageCode,
-    selectedTableNumber,
-    tableDetectedFromUrl,
-    setSelectedTableNumber,
   } = useCustomerSession()
 
   const [validationError, setValidationError] = useState<string | null>(null)
   const t = getCustomerTranslations(selectedLanguageCode)
 
-  const tableButtons = useMemo(
-    () =>
-      Array.from({ length: restaurantConfig.tablesConfig.totalTables }, (_, index) => {
-        const padded = String(index + 1).padStart(2, '0')
-        return {
-          id: `table-${padded}`,
-          numberLabel: padded,
-          fullName: `Table ${padded}`,
-        }
-      }),
-    [],
-  )
-
   const handleLanguageSelect = (code: string) => {
     setSelectedLanguageCode(code)
-    if (validationError) setValidationError(null)
-  }
-
-  const handleTableSelect = (tableFullName: string) => {
-    setSelectedTableNumber(tableFullName)
     if (validationError) setValidationError(null)
   }
 
@@ -59,13 +36,8 @@ export function WelcomePage() {
       setValidationError(t.validationLanguageRequired)
       return
     }
-    if (!selectedTableNumber) {
-      setValidationError(t.validationTableRequired)
-      return
-    }
 
     setSelectedLanguageCode(selectedLanguageCode)
-    setSelectedTableNumber(selectedTableNumber)
     navigate(ROUTES.CUSTOMER.MENU)
   }
 
@@ -169,72 +141,6 @@ export function WelcomePage() {
         </div>
       </section>
 
-      {/* 3. Table Number Selection Section */}
-      <section aria-labelledby="table-section-title" className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2
-            id="table-section-title"
-            className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-brand-ink"
-          >
-            <Armchair className="h-4 w-4 text-brand-primary" />
-            <span>{t.selectTableTitle}</span>
-          </h2>
-
-          <Badge variant={selectedTableNumber ? 'primary' : 'neutral'} dot>
-            {selectedTableNumber
-              ? `${t.selectedTableLabel}: ${selectedTableNumber}`
-              : t.noTableSelectedLabel}
-          </Badge>
-        </div>
-
-        {tableDetectedFromUrl && selectedTableNumber && (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-            <span>
-              {t.tableAutoDetectedNotice} <strong>({selectedTableNumber})</strong>
-            </span>
-          </div>
-        )}
-
-        <div
-          className="grid grid-cols-5 gap-2"
-          role="radiogroup"
-          aria-label={t.selectTableTitle}
-        >
-          {tableButtons.map((table) => {
-            const isSelected = selectedTableNumber === table.fullName
-            return (
-              <button
-                key={table.id}
-                type="button"
-                role="radio"
-                aria-checked={isSelected}
-                aria-label={table.fullName}
-                onClick={() => handleTableSelect(table.fullName)}
-                className={cn(
-                  'flex flex-col items-center justify-center rounded-xl border py-2.5 px-1 text-center transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary',
-                  isSelected
-                    ? 'border-brand-primary bg-brand-primary text-white ring-2 ring-brand-accent shadow-xs'
-                    : 'border-brand-border bg-white text-brand-ink hover:border-brand-primary hover:bg-brand-surface-soft',
-                )}
-              >
-                <span
-                  className={cn(
-                    'text-[10px] font-medium leading-none',
-                    isSelected ? 'text-brand-secondary' : 'text-brand-muted',
-                  )}
-                >
-                  {t.tableWord}
-                </span>
-                <span className="mt-1 font-display text-sm font-bold leading-none tabular-nums">
-                  {table.numberLabel}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </section>
-
       {/* Validation Alert */}
       {validationError && (
         <div
@@ -246,7 +152,7 @@ export function WelcomePage() {
         </div>
       )}
 
-      {/* 4. Prominent Continue Button */}
+      {/* 3. Prominent Continue Button */}
       <div className="pt-1">
         <Button
           variant="secondary"
@@ -262,4 +168,3 @@ export function WelcomePage() {
     </div>
   )
 }
-

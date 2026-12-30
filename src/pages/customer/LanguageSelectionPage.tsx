@@ -92,10 +92,11 @@ export function LanguageSelectionPage() {
         variant="primary"
         size="lg"
         fullWidth
-        onClick={() => navigate(ROUTES.CUSTOMER.TABLES)}
+        onClick={() => navigate(ROUTES.CUSTOMER.MENU)}
       >
-        Continue to Table Selection
+        Continue to Food Menu
       </Button>
     </div>
   )
 }
+

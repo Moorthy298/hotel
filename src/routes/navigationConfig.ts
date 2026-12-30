@@ -219,12 +219,6 @@ export const CUSTOMER_BOTTOM_NAV_ITEMS: NavItemConfig[] = [
     icon: Home,
   },
   {
-    id: 'cust-tables',
-    label: 'Table',
-    path: ROUTES.CUSTOMER.TABLES,
-    icon: Armchair,
-  },
-  {
     id: 'cust-menu',
     label: 'Menu',
     path: ROUTES.CUSTOMER.MENU,
@@ -258,12 +252,6 @@ export const CUSTOMER_STEP_LINKS: NavItemConfig[] = [
     icon: Globe,
   },
   {
-    id: 'step-tables',
-    label: 'Table Selection',
-    path: ROUTES.CUSTOMER.TABLES,
-    icon: Armchair,
-  },
-  {
     id: 'step-menu',
     label: 'Food Menu',
     path: ROUTES.CUSTOMER.MENU,
@@ -288,6 +276,7 @@ export const CUSTOMER_STEP_LINKS: NavItemConfig[] = [
     icon: Receipt,
   },
 ]
+
 
 
 
